@@ -65,6 +65,8 @@ Para publicar, por exemplo no Render:
 4. Publique `frontend/dist` como site estático após `npm run build -w frontend`, definindo `VITE_API_URL` como a URL HTTPS da API no momento do build. Configure uma regra de rewrite de todas as rotas do frontend para `/index.html`.
 5. Verifique login, autorização, cadastro, alteração, exclusão e visualização/download de um PDF de teste antes da entrada em produção.
 
+Na Vercel, configure `frontend` como Root Directory. O arquivo `frontend/vercel.json` encaminha as rotas do React para `index.html`.
+
 ## Backup e migração
 
 Os backups do banco e do bucket são independentes. Pause alterações durante a coleta para manter os dois conjuntos consistentes, proteja as cópias e teste a restauração em ambiente isolado.
