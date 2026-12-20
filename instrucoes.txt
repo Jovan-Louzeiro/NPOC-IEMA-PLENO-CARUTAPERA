@@ -1,0 +1,273 @@
+# PROJETO — PLATAFORMA DE CERTIFICADOS E CONQUISTAS OLÍMPICAS
+
+## 1. Visão geral do projeto
+Desenvolver uma plataforma web para gerenciamento, organização, consulta e disponibilização de certificados e premiações dos estudantes da escola.
+
+O sistema será utilizado principalmente pelo coordenador do Núcleo de Olimpíadas e Projetos Científicos (NPOC), que será responsável por cadastrar os alunos, cadastrar as Olimpíadas, registrar as conquistas e anexar os respectivos certificados.
+
+Os estudantes e demais visitantes poderão acessar uma área pública do site, consultar os alunos cadastrados e visualizar ou baixar os certificados vinculados a cada estudante.
+
+O objetivo é centralizar os registros das conquistas acadêmicas da escola, facilitar o acesso aos certificados e preservar o histórico de participação e premiação dos estudantes.
+
+## 2. Perfis de acesso
+O sistema deverá possuir dois ambientes distintos.
+
+### 2.1. Área pública — Estudantes e visitantes
+Não será necessário realizar login ou criar uma conta.
+
+O visitante poderá:
+
+- Acessar a página inicial institucional.
+- Acessar a consulta de certificados.
+- Visualizar a listagem de alunos cadastrados.
+- Pesquisar alunos pelo nome.
+- Selecionar um aluno para consultar seus certificados.
+- Visualizar as conquistas daquele estudante, organizadas por Olimpíada.
+- Visualizar e baixar os certificados em PDF.
+A área pública não deverá permitir alterações, cadastros ou exclusões.
+
+Importante: a consulta pública será organizada exclusivamente por aluno. A listagem geral de conquistas por Olimpíada ficará restrita ao coordenador.
+
+### 2.2. Área administrativa — Coordenador do NPOC
+O coordenador deverá realizar autenticação utilizando login e senha.
+
+Após entrar no sistema, terá acesso a um painel administrativo com as seguintes funcionalidades:
+
+- Cadastrar alunos.
+- Consultar e gerenciar alunos.
+- Cadastrar Olimpíadas.
+- Consultar e gerenciar Olimpíadas.
+- Registrar conquistas.
+- Anexar certificados em PDF.
+- Consultar conquistas por Olimpíada.
+- Editar e excluir registros existentes.
+Somente usuários administrativos autorizados poderão executar operações de gerenciamento.
+
+## 3. Funcionalidades principais
+
+### 3.1. Cadastro de alunos
+O coordenador poderá cadastrar estudantes utilizando os seguintes campos obrigatórios:
+
+- Nome completo.
+- Turma.
+O sistema deverá permitir a edição e exclusão dos cadastros.
+
+Um mesmo aluno poderá possuir várias conquistas, inclusive em diferentes Olimpíadas e anos.
+
+A turma deverá ser armazenada como informação do cadastro, permitindo sua atualização quando necessário.
+
+### 3.2. Cadastro de Olimpíadas
+O coordenador poderá cadastrar novas Olimpíadas, informando:
+
+- Nome completo da Olimpíada.
+- Sigla.
+Exemplos:
+
+- Olimpíada Brasileira de Geografia (OBG).
+- Olimpíada Brasileira de Matemática das Escolas Públicas (OBMEP).
+- Olimpíada Brasileira de Astronomia e Astronáutica (OBA).
+- Olimpíada Nacional de Ciências (ONC).
+- Olimpíada Brasileira de Informática (OBI).
+As Olimpíadas cadastradas ficarão disponíveis para seleção durante o registro de conquistas.
+
+### 3.3. Registro de conquistas
+O coordenador poderá registrar uma conquista vinculando um estudante a uma Olimpíada.
+
+O formulário deverá possuir os seguintes campos:
+
+1. Aluno: selecionar um estudante previamente cadastrado.
+2. Olimpíada: selecionar uma Olimpíada previamente cadastrada.
+3. Premiação: selecionar uma das seguintes opções:
+
+- Medalha de ouro.
+- Medalha de prata.
+- Medalha de bronze.
+- Menção honrosa.
+4. Ano: informar o ano em que a conquista foi obtida.
+5. Certificado: anexar o arquivo correspondente em formato PDF.
+Cada registro representará uma conquista específica.
+
+O sistema deverá permitir que um mesmo aluno possua várias conquistas na mesma Olimpíada, inclusive em anos diferentes.
+
+Também deverá ser possível que uma Olimpíada possua conquistas de diversos estudantes.
+
+### 3.4. Consulta de conquistas por aluno
+Na área pública, o visitante poderá selecionar um aluno e acessar sua página individual.
+
+Essa página deverá apresentar:
+
+- Nome completo do estudante.
+- Turma.
+- Relação de Olimpíadas nas quais possui conquistas.
+- Premiação obtida em cada Olimpíada.
+- Ano da conquista.
+- Opção para visualizar o certificado.
+- Opção para baixar o certificado em PDF.
+Os registros deverão ser apresentados de maneira organizada, facilitando a identificação de cada conquista.
+
+### 3.5. Consulta de conquistas por Olimpíada
+Essa funcionalidade será exclusiva da área administrativa.
+
+O coordenador poderá selecionar uma Olimpíada e visualizar todas as conquistas relacionadas a ela.
+
+Por exemplo, ao acessar a OBG, o sistema deverá apresentar todos os estudantes que possuem conquistas registradas nessa Olimpíada, incluindo suas respectivas premiações, anos e certificados.
+
+Deverá ser possível organizar e filtrar os resultados por ano e tipo de premiação.
+
+## 4. Página inicial institucional
+O site deverá possuir uma página inicial com identidade visual institucional, transmitindo organização, credibilidade e valorização das conquistas acadêmicas dos estudantes.
+
+A página deverá conter:
+
+- Identidade visual da instituição.
+- Nome do projeto ou plataforma.
+- Breve apresentação sobre a importância das Olimpíadas Científicas e das conquistas estudantis.
+- Botão destacado com o texto "Consultar certificados".
+- Acesso administrativo discreto para o coordenador.
+Ao clicar em "Consultar certificados", o visitante deverá ser direcionado para a listagem pública de alunos.
+
+O design deverá ser moderno, responsivo e adaptado a computadores, tablets e smartphones.
+
+## 5. Tecnologias propostas
+A aplicação deverá utilizar tecnologias modernas, priorizando organização, manutenção, escalabilidade e portabilidade.
+
+### Frontend
+
+- React.
+- TypeScript.
+- CSS ou Tailwind CSS.
+
+### Backend
+
+- Node.js.
+- Express.
+- TypeScript.
+- API REST.
+
+### Banco de dados
+
+- PostgreSQL.
+- Supabase como provedor inicial.
+- Prisma ORM para modelagem e comunicação com o banco.
+
+### Armazenamento de arquivos
+
+- Supabase Storage para armazenar os certificados em PDF.
+
+### Autenticação
+
+- Autenticação por login e senha para o coordenador.
+- JWT para controle de sessões e autorização das operações administrativas.
+
+### Hospedagem e versionamento
+
+- Render para hospedagem do frontend e backend, conforme a necessidade do projeto.
+- Git e GitHub para versionamento e gerenciamento do código-fonte.
+
+## 6. Arquitetura e portabilidade
+Um dos requisitos fundamentais do projeto é permitir que, futuramente, seja possível trocar o provedor do banco de dados ou do armazenamento de arquivos sem precisar reconstruir toda a aplicação.
+
+Para isso:
+
+- O frontend deverá se comunicar com o backend por meio de uma API REST.
+- O frontend não deverá acessar diretamente o banco de dados para operações administrativas.
+- O backend deverá centralizar as regras de negócio.
+- O Prisma deverá ser utilizado para facilitar a comunicação com o PostgreSQL.
+- As migrações do banco deverão ser versionadas e armazenadas no repositório.
+- Os certificados deverão ser armazenados separadamente do banco de dados.
+- O banco deverá armazenar apenas os metadados dos arquivos e seus identificadores ou caminhos de armazenamento.
+- A implementação do armazenamento deverá ser abstraída por uma camada de serviço, permitindo substituir o Supabase Storage por outro serviço compatível.
+Não utilizar URLs permanentes do Supabase diretamente nos registros das conquistas. Preferir armazenar identificadores e caminhos relativos dos arquivos e gerar os links de acesso por meio do backend.
+
+## 7. Estrutura inicial do banco de dados
+O banco deverá possuir, no mínimo, as seguintes entidades:
+
+### Alunos
+
+- id
+- nome_completo
+- turma
+- criado_em
+- atualizado_em
+
+### Olimpiadas
+
+- id
+- nome
+- sigla
+- criado_em
+- atualizado_em
+
+### Conquistas
+
+- id
+- aluno_id
+- olimpiada_id
+- premiacao
+- ano
+- arquivo_key
+- nome_original_arquivo
+- criado_em
+- atualizado_em
+
+### Usuarios
+
+- id
+- usuario
+- senha_hash
+- criado_em
+- atualizado_em
+As relações deverão garantir que:
+
+- Um aluno possa possuir várias conquistas.
+- Uma Olimpíada possa possuir várias conquistas.
+- Cada conquista pertença a um único aluno.
+- Cada conquista pertença a uma única Olimpíada.
+- Os arquivos estejam vinculados aos respectivos registros de conquistas.
+As senhas nunca deverão ser armazenadas em texto puro.
+
+## 8. Segurança e privacidade
+O sistema deverá implementar:
+
+- Autenticação segura para o coordenador.
+- Autorização das operações administrativas.
+- Validação dos dados enviados à API.
+- Proteção contra uploads de arquivos que não sejam PDFs válidos.
+- Limitação do tamanho dos arquivos enviados.
+- Tratamento adequado de erros.
+- Proteção contra acessos administrativos não autorizados.
+- Controle de acesso aos arquivos.
+- Backups independentes do banco de dados e dos certificados.
+Como a plataforma poderá disponibilizar informações de estudantes menores de idade, deverá considerar a LGPD e as regras de privacidade aplicáveis, com autorização institucional para a divulgação pública.
+
+## 9. Backup e migração
+O projeto deverá ser desenvolvido considerando a possibilidade de migração futura.
+
+Deverá ser possível:
+
+- Exportar os dados do PostgreSQL.
+- Restaurar o banco em outro provedor PostgreSQL.
+- Baixar todos os certificados armazenados.
+- Migrar os arquivos para outro serviço de armazenamento.
+- Preservar os vínculos entre alunos, Olimpíadas, conquistas e certificados.
+Os arquivos de migração, a modelagem do banco e as instruções de instalação deverão permanecer documentados no GitHub.
+
+## 10. Ordem de desenvolvimento
+O desenvolvimento deverá seguir esta ordem de prioridades:
+
+1. Cadastro e gerenciamento de alunos.
+2. Cadastro e gerenciamento de Olimpíadas.
+3. Registro e gerenciamento de conquistas, incluindo upload dos certificados.
+4. Página pública institucional e consulta de certificados por aluno.
+5. Painel administrativo e consulta de conquistas por Olimpíada.
+6. Segurança, testes, backups e ajustes finais.
+A prioridade inicial deverá ser construir uma estrutura funcional de backend e banco de dados, garantindo que as funcionalidades principais estejam bem organizadas antes de avançar para os refinamentos visuais.
+
+## 11. Resultado esperado
+Entregar uma plataforma web funcional, responsiva, segura e de fácil utilização, que permita ao coordenador do NPOC centralizar o gerenciamento das conquistas olímpicas da escola.
+
+Os estudantes e visitantes deverão conseguir consultar os certificados de cada aluno de maneira simples, sem necessidade de cadastro ou autenticação.
+
+O sistema deverá permitir que a instituição mantenha um histórico organizado das premiações e certificados, com possibilidade de expansão e migração futura da infraestrutura sem dependência excessiva de um único fornecedor.
+
+**Diretriz geral:** priorizar simplicidade de utilização, organização dos dados, segurança, manutenção do código e portabilidade da aplicação.

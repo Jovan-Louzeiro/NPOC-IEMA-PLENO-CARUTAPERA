@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Aluno {
+  id             String      @id @default(cuid())
+  nomeCompleto   String
+  turma          String
+  criadoEm       DateTime    @default(now())
+  atualizadoEm   DateTime    @updatedAt
+  conquistas     Conquista[]
+
+  @@map("alunos")
+}
+
+model Olimpiada {
+  id             String      @id @default(cuid())
+  nome           String
+  sigla          String      @unique
+  criadoEm       DateTime    @default(now())
+  atualizadoEm   DateTime    @updatedAt
+  conquistas     Conquista[]
+
+  @@map("olimpiadas")
+}
+
+model Conquista {
+  id                 String    @id @default(cuid())
+  alunoId            String
+  olimpiadaId        String
+  premiacao          String
+  ano                Int
+  descricao          String?
+  arquivoKey         String?
+  nomeOriginalArquivo String?
+  criadoEm           DateTime  @default(now())
+  atualizadoEm       DateTime  @updatedAt
+  aluno              Aluno     @relation(fields: [alunoId], references: [id], onDelete: Cascade)
+  olimpiada          Olimpiada @relation(fields: [olimpiadaId], references: [id], onDelete: Cascade)
+
+  @@map("conquistas")
+  @@index([alunoId])
+  @@index([olimpiadaId])
+  @@index([ano])
+  @@index([premiacao])
+}
+
+model Usuario {
+  id         String   @id @default(cuid())
+  usuario    String   @unique
+  senhaHash  String
+  criadoEm   DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("usuarios")
+}
